@@ -1,6 +1,6 @@
 import type { Child } from 'hono/jsx'
 import { asset } from '../lib/assets'
-import { ANALYTICS, SITE_DESCRIPTION, SITE_NAME, TAGLINE } from '../site'
+import { SITE_DESCRIPTION, SITE_NAME, TAGLINE } from '../site'
 import { Footer } from './Footer'
 import { Header, type NavKey } from './Header'
 
@@ -55,9 +55,6 @@ export function Layout({ origin, path, meta, children }: LayoutProps) {
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content={ogImage} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-        {ANALYTICS.key ? (
-          <script async src={ANALYTICS.src} data-key={ANALYTICS.key} data-collector={ANALYTICS.collector}></script>
-        ) : null}
         <link rel="stylesheet" href={asset('app.css')} />
         <script src={asset('app.js')} defer></script>
       </head>
